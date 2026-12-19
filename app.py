@@ -114,13 +114,10 @@ def info_wilayah(wil, lab):
 
 
 def ringkas_eval(d, kol):
-    """Rata-rata harian per wilayah dari prediksi_eval, plus jumlah titik cool night per model."""
-    d = d.assign(akt=(d[TARGET] < d['thr_p10']).astype(int))
-    agg = {'tmin': (TARGET, 'mean'), 'thr': ('thr_p10', 'mean'), 'n_akt': ('akt', 'sum'), 'n': ('akt', 'size')}
+    """Rata-rata harian per wilayah dari prediksi_eval."""
+    agg = {'tmin': (TARGET, 'mean'), 'thr': ('thr_p10', 'mean'), 'n': (TARGET, 'size')}
     for c in kol.values():
-        d[f'n_{c}'] = (d[c] < d['thr_p10']).astype(int)
         agg[c] = (c, 'mean')
-        agg[f'n_{c}'] = (f'n_{c}', 'sum')
     return d.groupby('night_date').agg(**agg)
 
 
@@ -149,14 +146,12 @@ def halaman_aktual(wil, wilayah, awal):
     r, n = g.loc[t], int(g.loc[t, 'n'])
     st.subheader(f'{lab} · {t.date()}')
     st.caption(f'{n} titik ERA5 · periode validasi dan uji (2023-2026)')
-    k = st.columns(3)
+    k = st.columns(2)
     kartu(k[0], 'Tmin aktual (ERA5)', f"{r['tmin']:.2f} °C", 'rata-rata titik')
     kartu(k[1], 'Ambang P10 lokal', f"{r['thr']:.2f} °C", 'dari data latih')
-    kartu(k[2], 'Cool night aktual', f"{int(r['n_akt'])}/{n} titik",
-          ':red[**Ada cool night**]' if r['n_akt'] else 'tidak ada')
 
-    tabel = pd.DataFrame([{'Model': m, 'Tmin prediksi (°C)': r[c], 'Selisih thd aktual (°C)': r[c] - r['tmin'],
-                           'Cool night diprediksi': f"{int(r[f'n_{c}'])}/{n} titik"} for m, c in kol.items()])
+    tabel = pd.DataFrame([{'Model': m, 'Tmin prediksi (°C)': r[c], 'Selisih thd aktual (°C)': r[c] - r['tmin']}
+                          for m, c in kol.items()])
     st.dataframe(tabel.round(2), hide_index=True, width='stretch')
 
     w = g.loc[t - pd.Timedelta(days=45): t + pd.Timedelta(days=45)]

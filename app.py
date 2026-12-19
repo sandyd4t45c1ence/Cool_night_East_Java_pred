@@ -43,9 +43,28 @@ def terapkan_tema():
             color: {C_TEXT};
             font-family: {FONT_STACK};
         }}
+        header[data-testid="stHeader"] {{
+            background: transparent;
+        }}
         section[data-testid="stSidebar"] {{
             background-color: #081020;
             border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }}
+        section[data-testid="stSidebar"] * {{
+            color: #e2e8f0 !important;
+        }}
+        label[data-testid="stWidgetLabel"] p {{
+            color: #cbd5e1 !important;
+        }}
+        div[data-baseweb="select"] > div,
+        div[data-baseweb="input"] > div {{
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            border-color: rgba(255, 255, 255, 0.18) !important;
+            color: #f8fafc !important;
+        }}
+        div[data-baseweb="select"] span,
+        div[data-baseweb="input"] input {{
+            color: #f8fafc !important;
         }}
         .block-container {{
             padding-top: 2rem;
@@ -70,7 +89,6 @@ def terapkan_tema():
             color: #cbd5e1;
             margin: 0;
         }}
-        /* Blok kaca transparan (frosted glass) */
         .kpi-grid {{
             display: grid;
             grid-template-columns: 1fr 1fr 1.45fr;
@@ -163,10 +181,10 @@ def tata(fig, tinggi=400, margin_atas=55):
         template='plotly_dark',
         paper_bgcolor='rgba(255, 255, 255, 0.04)',
         plot_bgcolor='rgba(7, 14, 29, 0.45)',
-        font=dict(family=FONT_STACK, color=C_TEXT),
-        legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0),
-        xaxis=dict(gridcolor='rgba(255, 255, 255, 0.07)'),
-        yaxis=dict(gridcolor='rgba(255, 255, 255, 0.07)'),
+        font=dict(family=FONT_STACK, color='#e2e8f0'),
+        legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0, font=dict(color='#e2e8f0')),
+        xaxis=dict(gridcolor='rgba(255, 255, 255, 0.07)', tickfont=dict(color='#cbd5e1'), title_font=dict(color='#cbd5e1')),
+        yaxis=dict(gridcolor='rgba(255, 255, 255, 0.07)', tickfont=dict(color='#cbd5e1'), title_font=dict(color='#cbd5e1')),
     )
     return fig
 
@@ -325,7 +343,7 @@ def halaman_aktual(wil, wilayah, awal):
         line=dict(color=C_COOL, width=1, dash='dot'),
     )
     fig.update_layout(yaxis_title='Tmin malam (°C)')
-    st.plotly_chart(tata(fig, tinggi=390, margin_atas=55), width='stretch')
+    st.plotly_chart(tata(fig, tinggi=390, margin_atas=55), theme=None, width='stretch')
     st.caption(
         'Prediksi untuk 2023-2026 dibuat dari data sampai 2022 dan dibandingkan dengan data ERA5 yang tercatat. '
         'Ambang P10 dihitung dari data latih (≤2022).'
@@ -359,7 +377,7 @@ def halaman_tren(tren, wilayah, awal):
         line=dict(color='#ffffff', width=2.4),
     )
     fig.update_layout(yaxis_title='Tmin malam (°C)')
-    st.plotly_chart(tata(fig, tinggi=460, margin_atas=60), width='stretch')
+    st.plotly_chart(tata(fig, tinggi=460, margin_atas=60), theme=None, width='stretch')
 
 
 # ============================================================
@@ -391,7 +409,7 @@ def halaman_peta():
         yaxis_title='Lintang (°)',
         yaxis=dict(scaleanchor='x', scaleratio=1),
     )
-    st.plotly_chart(tata(fig, tinggi=500, margin_atas=20), width='stretch')
+    st.plotly_chart(tata(fig, tinggi=500, margin_atas=20), theme=None, width='stretch')
     st.caption(
         'Frekuensi mendekati 10% di semua titik karena ambang dihitung per titik dan per hari kalender '
         'dengan persentil ke-10. Peta ini memeriksa konsistensi definisi, bukan membandingkan wilayah '

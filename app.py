@@ -58,23 +58,18 @@ def terapkan_tema():
         }}
         section[data-testid="stSidebar"] div[role="radiogroup"] > label {{
             width: 100%;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            padding: 10px 14px;
+            padding: 8px 12px;
             margin: 0;
+            border-radius: 8px;
             cursor: pointer;
-            transition: background 0.15s ease, border-color 0.15s ease;
+            transition: background 0.15s ease;
         }}
         section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
-            background: rgba(255, 255, 255, 0.10);
-            border-color: rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.06);
         }}
         section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {{
-            background: rgba(56, 189, 248, 0.18);
-            border-color: rgba(56, 189, 248, 0.60);
+            background: rgba(56, 189, 248, 0.12);
+            box-shadow: inset 3px 0 0 #38bdf8;
             font-weight: 600;
         }}
         section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{

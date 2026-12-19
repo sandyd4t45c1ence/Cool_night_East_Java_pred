@@ -167,9 +167,8 @@ def halaman_aktual(wil, wilayah, awal):
                     marker=dict(color=C_COOL, size=7))
     fig.add_scatter(x=[t, t], y=[ymin, ymax], mode='lines', name='Tanggal dipilih',
                     line=dict(color=C_COOL, width=1, dash='dot'))
-    fig.update_layout(title='Tmin rata-rata wilayah, ±45 hari', yaxis_title='Tmin malam (°C)')
-    st.plotly_chart(tata(fig, 460), width='stretch')
-    st.caption('Evaluasi historis (hindcast), bukan prakiraan ke depan. Ambang P10 dihitung dari data latih (≤2022).')
+    fig.update_layout(yaxis_title='Tmin malam (°C)')
+    st.plotly_chart(tata(fig, 460).update_layout(margin=dict(l=10, r=10, t=80, b=10)), width='stretch')
 
 
 # ============================================================
@@ -229,7 +228,6 @@ def main():
         unsafe_allow_html=True)
 
     halaman = st.sidebar.radio('Menu', MENU)
-    st.sidebar.caption('* = wilayah tanpa titik ERA5 di dalamnya, diwakili titik terdekat dari pusat wilayah.')
 
     wil = muat_wilayah()
     wilayah = sorted(wil['label'].unique())

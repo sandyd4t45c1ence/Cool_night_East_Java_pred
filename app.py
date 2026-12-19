@@ -53,6 +53,33 @@ def terapkan_tema():
         section[data-testid="stSidebar"] * {{
             color: #e2e8f0 !important;
         }}
+                section[data-testid="stSidebar"] div[role="radiogroup"] {{
+            gap: 8px;
+        }}
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label {{
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin: 0;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }}
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
+            background: rgba(255, 255, 255, 0.10);
+            border-color: rgba(255, 255, 255, 0.24);
+        }}
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {{
+            background: rgba(56, 189, 248, 0.18);
+            border-color: rgba(56, 189, 248, 0.60);
+            font-weight: 600;
+        }}
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{
+            display: none;
+        }}
         label[data-testid="stWidgetLabel"] p {{
             color: #cbd5e1 !important;
         }}

@@ -13,9 +13,11 @@ PROV = 'Jawa Timur'
 KOORD = ['latitude', 'longitude']
 TARGET = 'tmin_night'
 
-# Token dari DESIGN.md + 1 aksen data
+# Token DESIGN.md + kanvas lembut & 1 aksen data
 C_PRIMARY = '#0d0c22'
 C_BG = '#ffffff'
+C_CANVAS = '#f6f8fb'
+C_BORDER = '#e2e8f0'
 C_MUTED = '#64748b'
 C_AKT = '#1f6feb'
 C_COOL = '#dc2626'
@@ -38,44 +40,104 @@ def terapkan_tema():
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;600;700&display=swap');
 
-        html, body, [class*="css"] {{
-            font-family: {FONT_STACK};
+        .stApp {{
+            background-color: {C_CANVAS};
             color: {C_PRIMARY};
-            background-color: {C_BG};
+            font-family: {FONT_STACK};
+        }}
+        .block-container {{
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            max-width: 1200px;
         }}
         .app-header {{
-            padding: 8px 0 16px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid #e2e8f0;
+            background: {C_PRIMARY};
+            color: #ffffff;
+            padding: 18px 24px;
+            border-radius: 10px;
+            margin-bottom: 18px;
         }}
         .app-header h1 {{
             font-family: {FONT_STACK};
             font-size: 24px;
             line-height: 29px;
             font-weight: 600;
-            letter-spacing: normal;
-            color: {C_PRIMARY};
-            margin: 0 0 8px 0;
+            color: #ffffff;
+            margin: 0 0 6px 0;
         }}
         .app-header p {{
-            font-size: 15px;
-            font-weight: 400;
-            color: #475569;
+            font-size: 14px;
+            color: #cbd5e1;
             margin: 0;
         }}
-        /* Kartu metrik: radius 10px dari DESIGN.md, shadow dijaga tipis */
-        div[data-testid="stVerticalBlockBorderWrapper"] {{
-            background: {C_BG};
-            color: {C_PRIMARY};
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(13, 12, 34, 0.08);
-            border: 1px solid #e2e8f0;
+        .kpi-grid {{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.4fr;
+            gap: 14px;
+            margin: 10px 0 16px 0;
         }}
-        /* Tombol memakai pill radius dari DESIGN.md */
-        .stButton > button {{
-            border-radius: 9999px;
-            font-family: {FONT_STACK};
+        @media (max-width: 900px) {{
+            .kpi-grid {{ grid-template-columns: 1fr; }}
+        }}
+        .kpi-card {{
+            background: {C_BG};
+            border: 1px solid {C_BORDER};
+            border-radius: 10px;
+            padding: 16px 20px;
+            box-shadow: 0 2px 10px rgba(13, 12, 34, 0.06);
+        }}
+        .kpi-label {{
+            font-size: 12px;
             font-weight: 600;
+            color: {C_MUTED};
+            margin-bottom: 6px;
+        }}
+        .kpi-value {{
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.15;
+            color: {C_PRIMARY};
+            margin-bottom: 6px;
+        }}
+        .kpi-sub {{
+            font-size: 12px;
+            color: {C_MUTED};
+        }}
+        .kpi-sub.cool {{
+            color: {C_COOL};
+            font-weight: 600;
+        }}
+        .model-row {{
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 5px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
+        }}
+        .model-row:last-child {{
+            border-bottom: none;
+            padding-bottom: 0;
+        }}
+        .model-name {{
+            color: {C_PRIMARY};
+            font-weight: 600;
+        }}
+        .model-val {{
+            color: {C_PRIMARY};
+            font-variant-numeric: tabular-nums;
+        }}
+        .model-diff {{
+            color: {C_MUTED};
+            font-size: 12px;
+            margin-left: 6px;
+        }}
+        .chart-card {{
+            background: {C_BG};
+            border: 1px solid {C_BORDER};
+            border-radius: 10px;
+            padding: 12px 14px 4px 14px;
+            box-shadow: 0 2px 10px rgba(13, 12, 34, 0.05);
         }}
         </style>
         """,
@@ -98,7 +160,7 @@ def buat_label(df):
     return lab.where(~df['diwakili'], lab + ' *')
 
 
-def tata(fig, tinggi=420, margin_atas=60):
+def tata(fig, tinggi=400, margin_atas=55):
     fig.update_layout(
         height=tinggi,
         margin=dict(l=10, r=10, t=margin_atas, b=10),
@@ -109,13 +171,6 @@ def tata(fig, tinggi=420, margin_atas=60):
         legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0),
     )
     return fig
-
-
-def kartu(kolom, judul, nilai, ket=''):
-    with kolom.container(border=True):
-        st.metric(judul, nilai)
-        if ket:
-            st.caption(ket)
 
 
 # ============================================================
@@ -215,18 +270,43 @@ def halaman_aktual(wil, wilayah, awal):
         return
 
     r, n = g.loc[t], int(g.loc[t, 'n'])
-    st.subheader(f'{lab} · {t.date()}')
-    st.caption(f'{n} titik ERA5 · periode validasi dan uji (2023-2026)')
+    selisih_p10 = r['tmin'] - r['thr']
+    is_cool = selisih_p10 < 0
+    status_cls = 'cool' if is_cool else ''
+    status_txt = (
+        f'Cool night ({selisih_p10:+.2f} °C di bawah ambang)'
+        if is_cool
+        else f'{selisih_p10:+.2f} °C di atas ambang P10'
+    )
 
-    k = st.columns(2)
-    kartu(k[0], 'Tmin aktual (ERA5)', f"{r['tmin']:.2f} °C", 'rata-rata titik')
-    kartu(k[1], 'Ambang P10 lokal', f"{r['thr']:.2f} °C", 'dari data latih (≤2022)')
-
-    tabel = pd.DataFrame([
-        {'Model': m, 'Tmin prediksi (°C)': r[c], 'Selisih thd aktual (°C)': r[c] - r['tmin']}
+    baris_model = ''.join(
+        f'<div class="model-row">'
+        f'<span class="model-name">{m}</span>'
+        f'<span class="model-val">{r[c]:.2f} °C'
+        f'<span class="model-diff">({r[c] - r["tmin"]:+.2f} °C)</span></span>'
+        f'</div>'
         for m, c in kol.items()
-    ])
-    st.dataframe(tabel.round(2), hide_index=True, width='stretch')
+    )
+
+    st.markdown(
+        f'<div class="kpi-grid">'
+        f'  <div class="kpi-card">'
+        f'    <div class="kpi-label">Tmin aktual (ERA5) · {t.date()}</div>'
+        f'    <div class="kpi-value">{r["tmin"]:.2f} °C</div>'
+        f'    <div class="kpi-sub {status_cls}">{status_txt}</div>'
+        f'  </div>'
+        f'  <div class="kpi-card">'
+        f'    <div class="kpi-label">Ambang P10 lokal</div>'
+        f'    <div class="kpi-value">{r["thr"]:.2f} °C</div>'
+        f'    <div class="kpi-sub">{n} titik ERA5 · data latih (≤2022)</div>'
+        f'  </div>'
+        f'  <div class="kpi-card">'
+        f'    <div class="kpi-label">Prediksi model & selisih thd aktual</div>'
+        f'    {baris_model}'
+        f'  </div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
 
     w = g.loc[t - pd.Timedelta(days=45): t + pd.Timedelta(days=45)]
     bawah = w[w['tmin'] < w['thr']]
@@ -247,7 +327,7 @@ def halaman_aktual(wil, wilayah, awal):
         line=dict(color=C_COOL, width=1, dash='dot'),
     )
     fig.update_layout(yaxis_title='Tmin malam (°C)')
-    st.plotly_chart(tata(fig, tinggi=450, margin_atas=70), width='stretch')
+    st.plotly_chart(tata(fig, tinggi=390, margin_atas=55), width='stretch')
     st.caption(
         'Prediksi untuk 2023-2026 dibuat dari data sampai 2022 dan dibandingkan dengan data ERA5 yang tercatat. '
         'Ambang P10 dihitung dari data latih (≤2022).'

@@ -13,11 +13,14 @@ PROV = 'Jawa Timur'
 KOORD = ['latitude', 'longitude']
 TARGET = 'tmin_night'
 
-# Palet terkendali: netral + biru data + 1 aksen (cool night / tanggal aktif)
-C_INK = '#0f172a'
+# Token dari DESIGN.md + 1 aksen data
+C_PRIMARY = '#0d0c22'
+C_BG = '#ffffff'
+C_MUTED = '#64748b'
 C_AKT = '#1f6feb'
-C_THR = '#64748b'
 C_COOL = '#dc2626'
+FONT_STACK = '"Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif'
+
 MODEL_KOL = {
     'Linear Regression lag-1': 'pred_lr',
     'SARIMAX (harmonik + ARMA)': 'pred_sarimax',
@@ -27,6 +30,57 @@ MODEL_WARNA = {
     'SARIMAX (harmonik + ARMA)': '#0d9488',
 }
 MENU = ['Aktual vs prediksi', 'Tren per wilayah', 'Peta frekuensi']
+
+
+def terapkan_tema():
+    st.markdown(
+        f"""
+        <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;600;700&display=swap');
+
+        html, body, [class*="css"] {{
+            font-family: {FONT_STACK};
+            color: {C_PRIMARY};
+            background-color: {C_BG};
+        }}
+        .app-header {{
+            padding: 8px 0 16px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }}
+        .app-header h1 {{
+            font-family: {FONT_STACK};
+            font-size: 24px;
+            line-height: 29px;
+            font-weight: 600;
+            letter-spacing: normal;
+            color: {C_PRIMARY};
+            margin: 0 0 8px 0;
+        }}
+        .app-header p {{
+            font-size: 15px;
+            font-weight: 400;
+            color: #475569;
+            margin: 0;
+        }}
+        /* Kartu metrik: radius 10px dari DESIGN.md, shadow dijaga tipis */
+        div[data-testid="stVerticalBlockBorderWrapper"] {{
+            background: {C_BG};
+            color: {C_PRIMARY};
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(13, 12, 34, 0.08);
+            border: 1px solid #e2e8f0;
+        }}
+        /* Tombol memakai pill radius dari DESIGN.md */
+        .stButton > button {{
+            border-radius: 9999px;
+            font-family: {FONT_STACK};
+            font-weight: 600;
+        }}
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 # ============================================================
@@ -49,6 +103,9 @@ def tata(fig, tinggi=420, margin_atas=60):
         height=tinggi,
         margin=dict(l=10, r=10, t=margin_atas, b=10),
         template='plotly_white',
+        paper_bgcolor=C_BG,
+        plot_bgcolor=C_BG,
+        font=dict(family=FONT_STACK, color=C_PRIMARY),
         legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0),
     )
     return fig
@@ -179,8 +236,8 @@ def halaman_aktual(wil, wilayah, awal):
     fig = go.Figure()
     fig.add_scatter(x=w.index, y=w['tmin'], name='Aktual', line=dict(color=C_AKT, width=2.4))
     for m, c in kol.items():
-        fig.add_scatter(x=w.index, y=w[c], name=m, line=dict(color=MODEL_WARNA.get(m, C_INK), width=1.6))
-    fig.add_scatter(x=w.index, y=w['thr'], name='Ambang P10', line=dict(color=C_THR, width=1.5, dash='dash'))
+        fig.add_scatter(x=w.index, y=w[c], name=m, line=dict(color=MODEL_WARNA.get(m, C_PRIMARY), width=1.6))
+    fig.add_scatter(x=w.index, y=w['thr'], name='Ambang P10', line=dict(color=C_MUTED, width=1.5, dash='dash'))
     fig.add_scatter(
         x=bawah.index, y=bawah['tmin'], name='Di bawah ambang', mode='markers',
         marker=dict(color=C_COOL, size=7),
@@ -221,7 +278,7 @@ def halaman_tren(tren, wilayah, awal):
     )
     fig.add_scatter(
         x=s.index, y=s.rolling(365, min_periods=180).mean(), name='Rata-rata 365 hari',
-        line=dict(color=C_INK, width=2.4),
+        line=dict(color=C_PRIMARY, width=2.4),
     )
     fig.update_layout(yaxis_title='Tmin malam (°C)')
     st.plotly_chart(tata(fig, tinggi=460, margin_atas=60), width='stretch')
@@ -268,11 +325,13 @@ def halaman_peta():
 # Main
 # ============================================================
 def main():
+    terapkan_tema()
+
     st.markdown(
-        '<div style="padding:4px 0 14px;border-bottom:1px solid #e2e8f0;margin-bottom:18px">'
-        '<h2 style="margin:0 0 4px;color:#0f172a;font-weight:700">Dashboard Cool Night Jawa Timur</h2>'
-        '<p style="margin:0;font-size:.94rem;color:#475569">Cool night: Tmin malam di bawah P10 lokal '
-        '(per titik grid, jendela 5 hari). Data ERA5 malam 18.00-06.00 WIB, 1995-2026.</p></div>',
+        '<div class="app-header">'
+        '<h1>Dashboard Cool Night Jawa Timur</h1>'
+        '<p>Cool night: Tmin malam di bawah P10 lokal (per titik grid, jendela 5 hari). '
+        'Data ERA5 malam 18.00-06.00 WIB, 1995-2026.</p></div>',
         unsafe_allow_html=True,
     )
 

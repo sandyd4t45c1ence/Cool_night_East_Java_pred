@@ -9,7 +9,7 @@ import streamlit as st
 
 st.set_page_config(page_title='Dashboard Cool Night Jawa Timur', page_icon='🌙', layout='wide')
 
-DATA = Path(__file__).parent / 'data'
+DATA = Path(__file__).parent / 'dashboard_data'
 PROV = 'Jawa Timur'
 KOORD = ['latitude', 'longitude']
 TARGET = 'tmin_night'

@@ -124,13 +124,10 @@ def terapkan_tema():
             .kpi-grid {{ grid-template-columns: 1fr; }}
         }}
         .kpi-card {{
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.10);
             border-radius: 12px;
             padding: 16px 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
         }}
         .kpi-label {{
             font-size: 12px;
@@ -204,7 +201,7 @@ def tata(fig, tinggi=400, margin_atas=55):
         height=tinggi,
         margin=dict(l=12, r=12, t=margin_atas, b=12),
         template='plotly_dark',
-        paper_bgcolor='rgba(255, 255, 255, 0.04)',
+        paper_bgcolor='rgba(0, 0, 0, 0)',
         plot_bgcolor='rgba(7, 14, 29, 0.45)',
         font=dict(family=FONT_STACK, color='#e2e8f0'),
         legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0, font=dict(color='#e2e8f0')),

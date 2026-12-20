@@ -409,6 +409,8 @@ def halaman_peta():
     frek = muat_frekuensi()
     xs, ys = garis_batas()
     lo, hi = frek['frek_cool_night'].min(), frek['frek_cool_night'].max()
+    # Skala simetris di sekitar 10% (nilai harapan), supaya warna menunjukkan selisih terhadap 10%
+    dev = max(abs(lo - 10), abs(hi - 10), 0.01)
 
     st.subheader(f'Frekuensi cool night per titik, 1995-2026 (rentang {lo:.2f}-{hi:.2f}%)')
 
@@ -420,8 +422,11 @@ def halaman_peta():
     fig.add_scatter(
         x=frek['longitude'], y=frek['latitude'], mode='markers', showlegend=False,
         marker=dict(
-            symbol='square', size=14, color=frek['frek_cool_night'], colorscale='Ice',
-            cmin=lo, cmax=hi, colorbar=dict(title='% malam cool night'),
+            symbol='square', size=14, color=frek['frek_cool_night'],
+            colorscale=[[0, '#38bdf8'], [0.5, '#e2e8f0'], [1, '#fbbf24']],
+            cmin=10 - dev, cmax=10 + dev, cmid=10,
+            colorbar=dict(title='% malam cool night', tickvals=[10 - dev, 10, 10 + dev],
+                          ticktext=[f'{10 - dev:.2f}', '10 (harapan)', f'{10 + dev:.2f}']),
         ),
         customdata=frek['frek_cool_night'],
         hovertemplate='Lon %{x:.2f}, Lat %{y:.2f}<br>Cool night: %{customdata:.2f}%<extra></extra>',
@@ -435,7 +440,7 @@ def halaman_peta():
     st.caption(
         'Frekuensi mendekati 10% di semua titik karena ambang dihitung per titik dan per hari kalender '
         'dengan persentil ke-10. Peta ini memeriksa konsistensi definisi, bukan membandingkan wilayah '
-        'mana yang lebih dingin.'
+        'mana yang lebih dingin. Biru = di bawah 10%, abu-abu = 10%, kuning = di atas 10%.'
     )
 
 

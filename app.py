@@ -53,34 +53,30 @@ def terapkan_tema():
         section[data-testid="stSidebar"] * {{
             color: #e2e8f0 !important;
         }}
-                section[data-testid="stSidebar"] div[role="radiogroup"] {{
-            gap: 8px;
-        }}
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label {{
+        section[data-testid="stSidebar"] .stButton > button {{
             width: 100%;
+            justify-content: flex-start;
+            text-align: left;
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 10px;
             padding: 10px 14px;
-            margin: 0;
-            cursor: pointer;
+            color: #e2e8f0 !important;
+            box-shadow: none;
             transition: background 0.15s ease, border-color 0.15s ease;
         }}
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{
+        section[data-testid="stSidebar"] .stButton > button:hover {{
             background: rgba(255, 255, 255, 0.10);
             border-color: rgba(255, 255, 255, 0.24);
+            color: #ffffff !important;
         }}
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {{
+        section[data-testid="stSidebar"] .stButton > button[kind="primary"] {{
             background: rgba(56, 189, 248, 0.18);
             border-color: rgba(56, 189, 248, 0.60);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
             font-weight: 600;
-        }}
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child,
-        section[data-testid="stSidebar"] div[role="radiogroup"] [data-baseweb="radio"] {{
-            display: none;
         }}
         label[data-testid="stWidgetLabel"] p {{
             color: #cbd5e1 !important;
@@ -460,7 +456,16 @@ def main():
         unsafe_allow_html=True,
     )
 
-    halaman = st.sidebar.radio('Menu', MENU)
+    if 'halaman' not in st.session_state:
+        st.session_state['halaman'] = MENU[0]
+    st.sidebar.markdown('**Menu**')
+    for item in MENU:
+        st.sidebar.button(
+            item, key=f'nav_{item}', width='stretch',
+            type='primary' if st.session_state['halaman'] == item else 'secondary',
+            on_click=lambda x=item: st.session_state.update(halaman=x),
+        )
+    halaman = st.session_state['halaman']
 
     wil = muat_wilayah()
     wilayah = sorted(wil['label'].unique())

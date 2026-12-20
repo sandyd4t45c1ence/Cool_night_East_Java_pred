@@ -13,12 +13,21 @@ PROV = 'Jawa Timur'
 KOORD = ['latitude', 'longitude']
 TARGET = 'tmin_night'
 
-# Palet malam (Cool Night)
-C_TEXT = '#0f172a'
-C_MUTED = '#64748b'
-C_AKT = '#0369a1'
-C_THR = '#64748b'
-C_COOL = '#dc2626'
+# Palet Dribbble Light (DESIGN.md)
+INK = '#0D0C22'
+SURFACE = '#FFFFFF'
+NEUTRAL = '#F7F7FA'
+BORDER = '#E5E7EB'
+MUTED_BG = '#F1F2F5'
+PINK = '#FF5C9A'
+PLUM = '#BB559D'
+RASPBERRY = '#C3346C'
+GRAY = '#6B6B7B'
+C_TEXT = INK
+C_MUTED = GRAY
+C_AKT = INK
+C_THR = '#9CA3AF'
+C_COOL = RASPBERRY
 FONT_STACK = '"Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif'
 
 MODEL_KOL = {
@@ -26,8 +35,8 @@ MODEL_KOL = {
     'SARIMAX (harmonik + ARMA)': 'pred_sarimax',
 }
 MODEL_WARNA = {
-    'Linear Regression lag-1': '#b45309',
-    'SARIMAX (harmonik + ARMA)': '#0f766e',
+    'Linear Regression lag-1': PINK,
+    'SARIMAX (harmonik + ARMA)': PLUM,
 }
 MENU = ['Aktual vs prediksi', 'Tren per wilayah', 'Peta frekuensi']
 
@@ -36,84 +45,53 @@ def terapkan_tema():
     st.markdown(
         f"""
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;600;700&display=swap');
-
-        .stApp {{
-            background: #f6f5f2;
-            color: {C_TEXT};
-            font-family: {FONT_STACK};
-        }}
-        header[data-testid="stHeader"] {{
-            background: transparent;
-        }}
-        section[data-testid="stSidebar"] {{
-            background-color: #0f172a;
-            border-right: 1px solid rgba(255, 255, 255, 0.08);
-        }}
-        section[data-testid="stSidebar"] * {{
-            color: #e2e8f0 !important;
-        }}
+        @import url('https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&display=swap');
+        .stApp {{ background: {NEUTRAL}; color: {INK}; font-family: {FONT_STACK}; }}
+        header[data-testid="stHeader"] {{ background: transparent; }}
+        section[data-testid="stSidebar"] {{ background-color: {INK}; }}
+        section[data-testid="stSidebar"] * {{ color: #FFFFFF !important; }}
         section[data-testid="stSidebar"] .stButton > button {{
             width: 100%;
             justify-content: flex-start;
             text-align: left;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            padding: 10px 14px;
-            color: #e2e8f0 !important;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 9999px;
+            padding: 10px 18px;
             box-shadow: none;
             transition: background 0.15s ease, border-color 0.15s ease;
         }}
         section[data-testid="stSidebar"] .stButton > button:hover {{
-            background: rgba(255, 255, 255, 0.10);
-            border-color: rgba(255, 255, 255, 0.24);
-            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.32);
         }}
         section[data-testid="stSidebar"] .stButton > button[kind="primary"] {{
-            background: rgba(56, 189, 248, 0.18);
-            border-color: rgba(56, 189, 248, 0.60);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-            font-weight: 600;
+            background: {PINK};
+            border-color: {PINK};
+            font-weight: 700;
         }}
-        label[data-testid="stWidgetLabel"] p {{
-            color: #475569 !important;
-        }}
+        section[data-testid="stSidebar"] .stButton > button[kind="primary"] * {{ color: {INK} !important; }}
+        label[data-testid="stWidgetLabel"] p {{ color: {GRAY} !important; font-weight: 500; }}
         div[data-baseweb="select"] > div,
         div[data-baseweb="input"] > div {{
-            background-color: rgba(15, 23, 42, 0.08) !important;
-            border-color: rgba(15, 23, 42, 0.18) !important;
-            color: #0f172a !important;
+            background-color: {MUTED_BG} !important;
+            border: 1px solid transparent !important;
+            border-radius: 9999px !important;
+            color: {INK} !important;
         }}
         div[data-baseweb="select"] span,
-        div[data-baseweb="input"] input {{
-            color: #0f172a !important;
-        }}
-        .block-container {{
-            padding-top: 2rem;
-            padding-bottom: 2rem;
-            max-width: 1200px;
-        }}
-        .app-header {{
-            padding: 6px 0 16px;
-            margin-bottom: 18px;
-            border-bottom: 1px solid rgba(15, 23, 42, 0.12);
-        }}
+        div[data-baseweb="input"] input {{ color: {INK} !important; }}
+        .block-container {{ padding-top: 2rem; padding-bottom: 2rem; max-width: 1200px; }}
+        .app-header {{ padding: 6px 0 16px; margin-bottom: 18px; border-bottom: 1px solid {BORDER}; }}
         .app-header h1 {{
             font-family: {FONT_STACK};
-            font-size: 24px;
-            line-height: 29px;
+            font-size: 40px;
+            line-height: 46px;
             font-weight: 600;
-            color: {C_TEXT};
+            color: {INK};
             margin: 0 0 6px 0;
         }}
-        .app-header p {{
-            font-size: 14px;
-            color: #475569;
-            margin: 0;
-        }}
+        .app-header p {{ font-size: 14px; color: {GRAY}; margin: 0; }}
         .kpi-grid {{
             display: grid;
             grid-template-columns: 1fr 1fr 1.45fr;
@@ -124,57 +102,27 @@ def terapkan_tema():
             .kpi-grid {{ grid-template-columns: 1fr; }}
         }}
         .kpi-card {{
-            background: rgba(15, 23, 42, 0.04);
-            border: 1px solid rgba(15, 23, 42, 0.10);
-            border-radius: 12px;
+            background: {SURFACE};
+            border: 1px solid {BORDER};
+            border-radius: 8px;
             padding: 16px 20px;
         }}
-        .kpi-label {{
-            font-size: 12px;
-            font-weight: 600;
-            color: #475569;
-            margin-bottom: 6px;
-        }}
-        .kpi-value {{
-            font-size: 26px;
-            font-weight: 700;
-            line-height: 1.15;
-            color: #0f172a;
-            margin-bottom: 6px;
-        }}
-        .kpi-sub {{
-            font-size: 12px;
-            color: {C_MUTED};
-        }}
-        .kpi-sub.cool {{
-            color: {C_COOL};
-            font-weight: 600;
-        }}
+        .kpi-label {{ font-size: 12px; font-weight: 600; color: {GRAY}; margin-bottom: 6px; }}
+        .kpi-value {{ font-size: 26px; font-weight: 700; line-height: 1.15; color: {INK}; margin-bottom: 6px; }}
+        .kpi-sub {{ font-size: 12px; color: {GRAY}; }}
+        .kpi-sub.cool {{ color: {RASPBERRY}; font-weight: 600; }}
         .model-row {{
             display: flex;
             justify-content: space-between;
             align-items: baseline;
             padding: 6px 0;
-            border-bottom: 1px solid rgba(15, 23, 42, 0.10);
+            border-bottom: 1px solid {BORDER};
             font-size: 13px;
         }}
-        .model-row:last-child {{
-            border-bottom: none;
-            padding-bottom: 0;
-        }}
-        .model-name {{
-            color: #1e293b;
-            font-weight: 600;
-        }}
-        .model-val {{
-            color: #0f172a;
-            font-variant-numeric: tabular-nums;
-        }}
-        .model-diff {{
-            color: {C_MUTED};
-            font-size: 12px;
-            margin-left: 6px;
-        }}
+        .model-row:last-child {{ border-bottom: none; padding-bottom: 0; }}
+        .model-name {{ color: {INK}; font-weight: 600; }}
+        .model-val {{ color: {INK}; font-variant-numeric: tabular-nums; }}
+        .model-diff {{ color: {GRAY}; font-size: 12px; margin-left: 6px; }}
         </style>
         """,
         unsafe_allow_html=True,
@@ -202,11 +150,11 @@ def tata(fig, tinggi=400, margin_atas=55):
         margin=dict(l=12, r=12, t=margin_atas, b=12),
         template='plotly_white',
         paper_bgcolor='rgba(0, 0, 0, 0)',
-        plot_bgcolor='rgba(255, 255, 255, 0.7)',
-        font=dict(family=FONT_STACK, color='#1e293b'),
-        legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0, font=dict(color='#1e293b')),
-        xaxis=dict(gridcolor='rgba(15, 23, 42, 0.07)', tickfont=dict(color='#475569'), title_font=dict(color='#475569')),
-        yaxis=dict(gridcolor='rgba(15, 23, 42, 0.07)', tickfont=dict(color='#475569'), title_font=dict(color='#475569')),
+        plot_bgcolor='rgba(0, 0, 0, 0)',
+        font=dict(family=FONT_STACK, color=INK),
+        legend=dict(orientation='h', yanchor='bottom', y=1.02, x=0, font=dict(color=INK)),
+        xaxis=dict(gridcolor=BORDER, linecolor=BORDER, tickfont=dict(color=GRAY), title_font=dict(color=GRAY)),
+        yaxis=dict(gridcolor=BORDER, linecolor=BORDER, tickfont=dict(color=GRAY), title_font=dict(color=GRAY)),
     )
     return fig
 
@@ -354,7 +302,7 @@ def halaman_aktual(wil, wilayah, awal):
     fig = go.Figure()
     fig.add_scatter(x=w.index, y=w['tmin'], name='Aktual', line=dict(color=C_AKT, width=2.4))
     for m, c in kol.items():
-        fig.add_scatter(x=w.index, y=w[c], name=m, line=dict(color=MODEL_WARNA.get(m, C_TEXT), width=1.6))
+        fig.add_scatter(x=w.index, y=w[c], name=m, line=dict(color=MODEL_WARNA.get(m, C_TEXT), width=1.6, dash='dot' if 'SARIMAX' in m else 'solid'))
     fig.add_scatter(x=w.index, y=w['thr'], name='Ambang P10', line=dict(color=C_THR, width=1.5, dash='dash'))
     fig.add_scatter(
         x=bawah.index, y=bawah['tmin'], name='Di bawah ambang', mode='markers',
@@ -389,14 +337,14 @@ def halaman_tren(tren, wilayah, awal):
     st.caption('Perbandingan suhu minimum malam harian terhadap rata-rata bergerak 30 hari dan 365 hari (1995-2026).')
 
     fig = go.Figure()
-    fig.add_scatter(x=s.index, y=s.values, name='Harian', line=dict(color=C_AKT, width=0.6), opacity=0.35)
+    fig.add_scatter(x=s.index, y=s.values, name='Harian', line=dict(color=C_THR, width=0.6), opacity=0.6)
     fig.add_scatter(
         x=s.index, y=s.rolling(30, min_periods=10).mean(), name='Rata-rata 30 hari',
-        line=dict(color='#b45309', width=1.6),
+        line=dict(color=PINK, width=1.6),
     )
     fig.add_scatter(
         x=s.index, y=s.rolling(365, min_periods=180).mean(), name='Rata-rata 365 hari',
-        line=dict(color='#0f172a', width=2.4),
+        line=dict(color=INK, width=2.4),
     )
     fig.update_layout(yaxis_title='Tmin malam (°C)')
     st.plotly_chart(tata(fig, tinggi=460, margin_atas=60), theme=None, width='stretch')
@@ -416,14 +364,14 @@ def halaman_peta():
 
     fig = go.Figure()
     fig.add_scatter(
-        x=xs, y=ys, mode='lines', line=dict(color='#64748b', width=0.8),
+        x=xs, y=ys, mode='lines', line=dict(color=C_THR, width=0.8),
         hoverinfo='skip', showlegend=False,
     )
     fig.add_scatter(
         x=frek['longitude'], y=frek['latitude'], mode='markers', showlegend=False,
         marker=dict(
             symbol='square', size=14, color=frek['frek_cool_night'],
-            colorscale=[[0, '#0369a1'], [0.5, '#64748b'], [1, '#b45309']],
+            colorscale=[[0, INK], [0.5, '#D1D5DB'], [1, PINK]],
             cmin=10 - dev, cmax=10 + dev, cmid=10,
             colorbar=dict(title='% malam cool night', tickvals=[10 - dev, 10, 10 + dev],
                           ticktext=[f'{10 - dev:.2f}', '10 (harapan)', f'{10 + dev:.2f}']),
@@ -440,7 +388,7 @@ def halaman_peta():
     st.caption(
         'Frekuensi mendekati 10% di semua titik karena ambang dihitung per titik dan per hari kalender '
         'dengan persentil ke-10. Peta ini memeriksa konsistensi definisi, bukan membandingkan wilayah '
-        'mana yang lebih dingin. Biru = di bawah 10%, abu-abu = 10%, kuning = di atas 10%.'
+        'mana yang lebih dingin. Gelap = di bawah 10%, abu-abu = 10%, pink = di atas 10%.'
     )
 
 

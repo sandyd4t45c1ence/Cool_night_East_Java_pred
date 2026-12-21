@@ -140,7 +140,8 @@ def siapkan_diwakili(df):
 
 
 def buat_label(df):
-    lab = df['NAME_2'] + ' (' + df['TYPE_2'].fillna('-') + ')'
+    nama = df['NAME_2'].str.replace(r'^Kota ', '', regex=True)
+    lab = nama + ' (' + df['TYPE_2'].fillna('-') + ')'
     return lab.where(~df['diwakili'], lab + ' *')
 
 
